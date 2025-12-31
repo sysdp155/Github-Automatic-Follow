@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Auto Follower",
+  "version": "1.0",
+  "description": "Automatically follow GitHub users with controlled speed and safety features",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://github.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GitHub Auto Follower"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
